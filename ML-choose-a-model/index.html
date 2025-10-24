@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Model Selection Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🗺️ Machine Learning Model Selector</h1>
+        <p>An interactive guide to choosing the right ML model</p>
+    </div>
+    
+    <div class="tabs">
+        <button class="tab active" onclick="showPage(1)">🎯 Interactive Guide</button>
+        <button class="tab" onclick="showPage(2)">📚 Model Reference</button>
+        <button class="tab" onclick="showPage(3)">💡 Tips & Best Practices</button>
+    </div>
+    
+    <div class="content">
+        <!-- PAGE 1: INTERACTIVE DECISION TREE -->
+        <div class="page active" id="page1">
+            <div class="questions-panel">
+                <h2>📋 Before You Begin</h2>
+                <p style="text-align: center; color: #4a5568; margin-bottom: 15px;">Consider these questions as you navigate the decision tree:</p>
+                
+                <div class="questions-grid">
+                    <div class="question-mini">
+                        <strong>Q1: What are you predicting?</strong>
+                        A number or a category?
+                    </div>
+                    
+                    <div class="question-mini">
+                        <strong>Q2: What's your data type?</strong>
+                        Tables, images, text, or time series?
+                    </div>
+                    
+                    <div class="question-mini">
+                        <strong>Q3: How much data?</strong>
+                        Small, medium, or large dataset?
+                    </div>
+                    
+                    <div class="question-mini">
+                        <strong>Q4: Need explainability?</strong>
+                        Can you use a black box model?
+                    </div>
+                    
+                    <div class="question-mini">
+                        <strong>Q5: Expected relationship?</strong>
+                        Linear or complex patterns?
+                    </div>
+                </div>
+            </div>
+
+            <div class="decision-container">
+                <div class="decision-header">
+                    <div class="decision-title">🧭 Find Your Model</div>
+                    <div class="control-buttons">
+                        <button class="control-btn back-btn" id="backBtn" onclick="goBack()" disabled>← Back</button>
+                        <button class="control-btn reset-btn" onclick="resetDecisionTree()">↺ Reset</button>
+                    </div>
+                </div>
+
+                <div class="breadcrumb" id="breadcrumb">
+                    <strong>Your Path:</strong> <span id="pathText">click on your answers to find a model!</span>
+                </div>
+
+                <div id="decisionTree"></div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: MODEL REFERENCE -->
+        <div class="page" id="page2">
+            <h2 style="color: #5a67d8; margin-bottom: 25px; font-size: 2em;">📚 Model Reference Guide</h2>
+            <p style="color: #4a5568; margin-bottom: 25px;">Click on any model to expand and learn more about it.</p>
+            
+            <div class="models-list" id="modelsList"></div>
+        </div>
+
+        <!-- PAGE 3: TIPS & GUIDANCE -->
+        <div class="page" id="page3">
+            <div class="section">
+                <h2>💡 Essential Principles</h2>
+                <div class="section-grid">
+                    <div class="tip-card">
+                        <h4>🎯 Start Simple</h4>
+                        <p>Begin with the simplest model that could work. Logistic regression for classification, linear regression for numbers. Only add complexity if simple models fail to capture your data's patterns.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h4>🏥 Interpretability Matters</h4>
+                        <p>In many fields like healthcare, explaining decisions builds trust. A slightly less accurate model that you can explain is often more valuable than a perfect black box.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h4>📊 Data Quality First</h4>
+                        <p>Clean, relevant data beats fancy algorithms every time. Invest time understanding your data, handling missing values, checking for errors, and ensuring consistency.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h4>🔬 Match Model to Data Size</h4>
+                        <p>Deep learning needs tens of thousands of examples. With small datasets (under 1,000), stick to traditional methods like logistic regression, decision trees, or SVM.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h4>✅ Always Validate</h4>
+                        <p>Never trust a model based only on training performance. Always test on fresh, unseen data. This validation step is your reality check.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h4>🎲 Try Multiple Approaches</h4>
+                        <p>Don't commit immediately. Try different models and compare performance. This helps you understand your data better and ensures you're not missing a better solution.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>⚠️ Common Pitfalls</h2>
+                <div class="section-grid">
+                    <div class="tip-card warning">
+                        <h4>🚨 Overfitting</h4>
+                        <p>When models memorize training data instead of learning patterns. Signs: near-perfect training accuracy but poor validation accuracy. Solution: use simpler models, get more data, or remove irrelevant features.</p>
+                    </div>
+                    
+                    <div class="tip-card warning">
+                        <h4>🚨 Imbalanced Data</h4>
+                        <p>Critical when rare outcomes are important. A model always predicting "no disease" gets 98% accuracy if disease affects 2% - but it's useless. Solution: use appropriate metrics, apply resampling techniques.</p>
+                    </div>
+                    
+                    <div class="tip-card warning">
+                        <h4>🚨 Feature Scaling</h4>
+                        <p>kNN, SVM, and neural networks are sensitive to feature scales. Solution: standardize or normalize features before using distance-based algorithms. Tree-based methods don't need this.</p>
+                    </div>
+                    
+                    <div class="tip-card warning">
+                        <h4>🚨 Wrong Metrics</h4>
+                        <p>Accuracy isn't always right. Think about real-world consequences. In critical applications, missing a positive case might be worse than false alarms - prioritize recall over precision.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🚀 Your Action Plan</h2>
+                <div class="section-grid">
+                    <div class="tip-card gradient">
+                        <h4>Step 1: Understand</h4>
+                        <p>Clarify what you're achieving and why. What decision will your model inform? What are the consequences of errors?</p>
+                    </div>
+                    
+                    <div class="tip-card gradient" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <h4>Step 2: Explore</h4>
+                        <p>Spend time understanding your data. Plot distributions, check missing values, look for outliers. Most ML failures are data problems.</p>
+                    </div>
+                    
+                    <div class="tip-card gradient" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <h4>Step 3: Baseline</h4>
+                        <p>Build the simplest model. This gives you a comparison point and often works surprisingly well.</p>
+                    </div>
+                    
+                    <div class="tip-card gradient" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <h4>Step 4: Iterate</h4>
+                        <p>Only if simple models fail, try complexity. Make one change at a time. Always validate on held-out data.</p>
+                    </div>
+                    
+                    <div class="tip-card gradient" style="background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);">
+                        <h4>Step 5: Validate</h4>
+                        <p>Test extensively on unseen data. Check performance on different subgroups. Look for biases.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
